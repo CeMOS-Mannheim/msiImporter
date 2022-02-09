@@ -23,6 +23,12 @@ extractRegionLabels <- function(dataList) {
             MALDIquant::metaData(i)$regionLabel
       })
 
-      return(unlist(tmp, use.names = FALSE))
+      tmp <- unlist(tmp, use.names = FALSE)
+
+      if(all(is.na(tmp))){
+            warning("The dataList seems not contain any region labelling, consider calling 'labelSpectra' beforhand. \n")
+      }
+
+      return(tmp)
 
 }
