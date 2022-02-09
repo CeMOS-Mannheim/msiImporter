@@ -4,15 +4,20 @@
 \alias{GetCentroidedFTICR}
 \title{Extracts and loads FTICR centroided data}
 \usage{
-GetCentroidedFTICR(sqlitePath)
+GetCentroidedFTICR(sqlitePath, regions = NA)
 }
 \arguments{
-\item{sqlitePath}{The path to the \code{peaks.sqlite} file.}
+\item{sqlitePath}{the path to the \code{peaks.sqlite} file.}
+
+\item{regions}{optional, the `regions` object if supplied, all spectra of the
+centroided dataset will be labelled with its respective region, see `?labelSpectra`
+and `?extractRegionLabels`.}
 }
 \value{
 returns a list of `MassPeaks` objects (see `MALDIquant` documentation) containing the MSI centroided spectra.
 Each \code{MassPeaks} object is labeled with the following attributes: Id, Chip, SpotName, RegionNumber, x,y-coordinates
-($imaging$pos), NumPeaks and the respective FWHM values. These attributes can be accessed via
+($imaging$pos), NumPeaks and the respective FWHM values. Additionally, if `regions` is provided, an attribute `regionLabel`
+is also added to the `metaData` slot of each spectrum. These attributes can be accessed via
 \code{MALDIquant} method \code{metaData(MassPeakObject)$}.
 }
 \description{
