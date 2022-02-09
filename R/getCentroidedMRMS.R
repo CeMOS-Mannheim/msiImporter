@@ -4,11 +4,15 @@
 #' data acquisition when the "on the flight centroid detection" option is checked. The function additionally uses \code{msiTools::GetRegions}
 #' function internally to extract regions information from the ".mis" file.
 #'
-#' @param sqlitePath       The path to the \code{peaks.sqlite} file.
+#' @param sqlitePath    the path to the \code{peaks.sqlite} file.
+#' @param regions       optional, the `regions` object if supplied, all spectra of the
+#' centroided dataset will be labelled with its respective region, see `?labelSpectra`
+#' and `?extractRegionLabels`.
 #'
 #' @return returns a list of `MassPeaks` objects (see `MALDIquant` documentation) containing the MSI centroided spectra.
 #' Each \code{MassPeaks} object is labeled with the following attributes: Id, Chip, SpotName, RegionNumber, x,y-coordinates
-#' ($imaging$pos), NumPeaks and the respective FWHM values. These attributes can be accessed via
+#' ($imaging$pos), NumPeaks and the respective FWHM values. Additionally, if `regions` is provided, an attribute `regionLabel`
+#' is also added to the `metaData` slot of each spectrum. These attributes can be accessed via
 #' \code{MALDIquant} method \code{metaData(MassPeakObject)$}.
 #'
 #' @export
@@ -17,7 +21,7 @@
 #'
 #'
 
-GetCentroidedFTICR                 = function(sqlitePath)
+GetCentroidedFTICR                 = function(sqlitePath, regions = NA)
 {
 
         if(!file.exists(sqlitePath)){
@@ -184,6 +188,12 @@ GetCentroidedFTICR                 = function(sqlitePath)
 
 
        cat("Done with data extraction. \n\n")
+
+       if(!is.na(regions)){
+
+             peaksList <- labelSpectra(peaksList, regions)
+
+       }
 
        return(peaksList)
 
