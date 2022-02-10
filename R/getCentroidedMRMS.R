@@ -21,7 +21,7 @@
 #'
 #'
 
-GetCentroidedFTICR                 = function(sqlitePath, regions = NA)
+getCentroidedMRMS                 = function(sqlitePath, regions = NULL)
 {
 
         if(!file.exists(sqlitePath)){
@@ -189,7 +189,7 @@ GetCentroidedFTICR                 = function(sqlitePath, regions = NA)
 
        cat("Done with data extraction. \n\n")
 
-       if(!is.na(regions)){
+       if(!is.null(regions)){
 
              peaksList <- labelSpectra(peaksList, regions)
 

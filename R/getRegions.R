@@ -31,7 +31,7 @@
 #'
 #' @author Denis Abu Sammour, \email{d.abu-sammour@hs-mannheim.de}
 #'
-GetRegions     = function(misPath, imzmlPath = NA, plotRegions = FALSE, plotWhich = NULL,
+getRegions     = function(misPath, imzmlPath = NA, plotRegions = FALSE, plotWhich = NULL,
                        xyGridUser = NA, includeManualRegions = FALSE) {
 
        #________________________________________________________________ computation ----

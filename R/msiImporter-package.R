@@ -6,7 +6,7 @@
 #'  data is then provided as `MALDIquant` objects for convenience. 
 #'
 #'
-#' @name msiTools
+#' @name msiImporter
 #'
 #'
 #' @docType package
