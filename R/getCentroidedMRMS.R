@@ -195,7 +195,7 @@ getCentroidedMRMS                 = function(sqlitePath, misPath = NULL, ...)
              # to fix have a common x,y-grid between the regions and the read sqlite file
              # first re-read the mis file but with the supplied xy-coordinates
              regions    <- getRegions(misPath = misPath,
-                                      xyGridUser = MALDIquant::coordinates(peaksList),
+                                      xyGridUser = as.data.frame(MALDIquant::coordinates(peaksList)),
                                       ...)
 
              peaksList <- labelSpectra(peaksList, regions)
