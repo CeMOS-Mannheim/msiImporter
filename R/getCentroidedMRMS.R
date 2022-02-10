@@ -1,17 +1,18 @@
 #' Extracts and loads FTICR centroided data
 #'
-#' This function extract and loads FTICR centroided data (peaklists) from the sqlite file "peaks.sqlite" which is generated upon
-#' data acquisition when the "on the flight centroid detection" option is checked. The function additionally uses \code{msiTools::GetRegions}
+#' This function extract and loads MRMS (FTICR) centroided data (peaklists) from the sqlite file "peaks.sqlite" which is generated upon
+#' data acquisition when the "on-the-fly centroid detection" option is checked. The function additionally uses \code{msiImporter::getRegions}
 #' function internally to extract regions information from the ".mis" file.
 #'
 #' @param sqlitePath    the path to the \code{peaks.sqlite} file.
-#' @param regions       optional, the `regions` object if supplied, all spectra of the
+#' @param misPath    optional, the path to the \code{.mis} file. If supplied, all spectra of the
 #' centroided dataset will be labelled with its respective region, see `?labelSpectra`
 #' and `?extractRegionLabels`.
+#' @param ... additional arguments passed to `getRegions`.
 #'
 #' @return returns a list of `MassPeaks` objects (see `MALDIquant` documentation) containing the MSI centroided spectra.
 #' Each \code{MassPeaks} object is labeled with the following attributes: Id, Chip, SpotName, RegionNumber, x,y-coordinates
-#' ($imaging$pos), NumPeaks and the respective FWHM values. Additionally, if `regions` is provided, an attribute `regionLabel`
+#' ($imaging$pos), NumPeaks and the respective FWHM values. Additionally, if `misPath` is provided, an attribute `regionLabel`
 #' is also added to the `metaData` slot of each spectrum. These attributes can be accessed via
 #' \code{MALDIquant} method \code{metaData(MassPeakObject)$}.
 #'
@@ -21,7 +22,7 @@
 #'
 #'
 
-getCentroidedMRMS                 = function(sqlitePath, regions = NULL)
+getCentroidedMRMS                 = function(sqlitePath, misPath = NULL, ...)
 {
 
         if(!file.exists(sqlitePath)){
@@ -189,7 +190,13 @@ getCentroidedMRMS                 = function(sqlitePath, regions = NULL)
 
        cat("Done with data extraction. \n\n")
 
-       if(!is.null(regions)){
+       if(!is.null(misPath)){
+
+             # to fix have a common x,y-grid between the regions and the read sqlite file
+             # first re-read the mis file but with the supplied xy-coordinates
+             regions    <- getRegions(misPath = misPath,
+                                      xyGridUser = MALDIquant::coordinates(peaksList),
+                                      ...)
 
              peaksList <- labelSpectra(peaksList, regions)
 

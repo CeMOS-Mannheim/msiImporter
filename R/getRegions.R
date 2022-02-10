@@ -480,7 +480,7 @@ getRegions     = function(misPath, imzmlPath = NA, plotRegions = FALSE, plotWhic
               #   in the function (see sections above). Note that the later is more precise
 
 
-              if (is.na(imzmlPath) & is.na(as.matrix(xyGridUser)[1]))
+              if (identical(imzmlPath, NA) & identical(xyGridUser, NA))
               {
 
                      xGrid                     = seq(from = areas_coord$xmin[area_num] - 10, to = areas_coord$xmax[area_num] + 10,
@@ -493,7 +493,7 @@ getRegions     = function(misPath, imzmlPath = NA, plotRegions = FALSE, plotWhic
 
               }
 
-              if (!(is.na(as.matrix(xyGridUser)[1])))
+              if (!(identical(xyGridUser, NA)))
               {
                      xyGrid                      = xyGridUser
               }

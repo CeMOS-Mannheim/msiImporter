@@ -17,6 +17,11 @@
 
 labelSpectra <- function(dataList, regions) {
 
+      # initialize labels
+      for (ii in 1:length(dataList)){
+            MALDIquant::metaData(dataList[[ii]])$regionLabel <- NA
+      }
+
       for (iregion in names(regions$spectraIndices)) {
 
             for (ispectrum in regions$spectraIndices[[iregion]]){
