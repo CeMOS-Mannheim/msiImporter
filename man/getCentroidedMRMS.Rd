@@ -4,25 +4,27 @@
 \alias{getCentroidedMRMS}
 \title{Extracts and loads FTICR centroided data}
 \usage{
-getCentroidedMRMS(sqlitePath, regions = NA)
+getCentroidedMRMS(sqlitePath, misPath = NULL, ...)
 }
 \arguments{
 \item{sqlitePath}{the path to the \code{peaks.sqlite} file.}
 
-\item{regions}{optional, the `regions` object if supplied, all spectra of the
+\item{misPath}{optional, the path to the \code{.mis} file. If supplied, all spectra of the
 centroided dataset will be labelled with its respective region, see `?labelSpectra`
 and `?extractRegionLabels`.}
+
+\item{...}{additional arguments passed to `getRegions`.}
 }
 \value{
 returns a list of `MassPeaks` objects (see `MALDIquant` documentation) containing the MSI centroided spectra.
 Each \code{MassPeaks} object is labeled with the following attributes: Id, Chip, SpotName, RegionNumber, x,y-coordinates
-($imaging$pos), NumPeaks and the respective FWHM values. Additionally, if `regions` is provided, an attribute `regionLabel`
+($imaging$pos), NumPeaks and the respective FWHM values. Additionally, if `misPath` is provided, an attribute `regionLabel`
 is also added to the `metaData` slot of each spectrum. These attributes can be accessed via
 \code{MALDIquant} method \code{metaData(MassPeakObject)$}.
 }
 \description{
-This function extract and loads FTICR centroided data (peaklists) from the sqlite file "peaks.sqlite" which is generated upon
-data acquisition when the "on the flight centroid detection" option is checked. The function additionally uses \code{msiTools::GetRegions}
+This function extract and loads MRMS (FTICR) centroided data (peaklists) from the sqlite file "peaks.sqlite" which is generated upon
+data acquisition when the "on-the-fly centroid detection" option is checked. The function additionally uses \code{msiImporter::getRegions}
 function internally to extract regions information from the ".mis" file.
 }
 \author{
