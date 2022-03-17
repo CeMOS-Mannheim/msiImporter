@@ -1,7 +1,7 @@
 Package: msiImporter
 Type: Package
 Title: A helper package to import different MSI formats
-Version: 0.1.1
+Version: 0.1.2
 Author: Denis abu Sammour 
 Maintainer: 
       Denis abu Sammour <d.abu-sammour@hs-mannheim.de>

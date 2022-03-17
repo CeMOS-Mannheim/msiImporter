@@ -4,16 +4,24 @@
 \alias{labelSpectra}
 \title{Label spectra based on their regions}
 \usage{
-labelSpectra(dataList, regions)
+labelSpectra(dataList, regions = NULL, labelName = NULL, spectraLabels = NULL)
 }
 \arguments{
 \item{dataList}{a list of `MassPeaks` (could be also `MassSpectrum`) objects to be labelled.}
 
 \item{regions}{a `regions` object, see `?getRegions`.}
+
+\item{labelName}{a character of length one specifying the name of the label to be used.
+Ignored if `regions` is given.}
+
+\item{spectraLabels}{a character vector of length equal to the length of `dataList` specifying
+pixel (spectra) individual labels. Ignored if `regions` is given.}
 }
 \value{
 returns a list of `MassPeaks` objects (see `MALDIquant` documentation) labelled with the
-respective regions. These could be extracted with `MALDIquant::metaData(datalist[[spectrumIdx]])$regionLabel`.
+respective regions which could be extracted with `MALDIquant::metaData(datalist[[spectrumIdx]])$regionLabel`.
+If `labelName` and `spectraLabels` were used, then labels will be stored in
+`MALDIquant::metaData(datalist[[spectrumIdx]])$labelName`.
 }
 \description{
 This functions add a tag on each spectrum in the list of `MassPeaks/MassSpectrum` objects
