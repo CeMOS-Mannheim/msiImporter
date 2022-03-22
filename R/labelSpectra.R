@@ -9,6 +9,8 @@
 #' Ignored if `regions` is given.
 #' @param spectraLabels a character vector of length equal to the length of `dataList` specifying
 #' pixel (spectra) individual labels. Ignored if `regions` is given.
+#' @param idx an integer vector, the individual indices of the spectra (pixels) to be labelled with
+#' `labelName`. Must have equal length as `spectraLabels`.
 #'
 #' @return returns a list of `MassPeaks` objects (see `MALDIquant` documentation) labelled with the
 #' respective regions which could be extracted with `MALDIquant::metaData(datalist[[spectrumIdx]])$regionLabel`.
@@ -21,7 +23,7 @@
 #'
 #'
 
-labelSpectra <- function(dataList, regions = NULL, labelName = NULL, spectraLabels = NULL) {
+labelSpectra <- function(dataList, regions = NULL, labelName = NULL, spectraLabels = NULL, idx = NULL) {
 
       if(is.null(regions) & is.null(labelName) & is.null(spectraLabels)){
             stop("either 'regions' or 'labelName' and 'spectraLabels' have to be provided.\n")
@@ -37,7 +39,9 @@ labelSpectra <- function(dataList, regions = NULL, labelName = NULL, spectraLabe
 
             # initialize spectraLabels
             for (ii in 1:length(dataList)){
-                  MALDIquant::metaData(dataList[[ii]])$regionLabel <- NA
+
+                  if(is.null(dataList[[ii]]@metaData$regionLabel))
+                        MALDIquant::metaData(dataList[[ii]])$regionLabel <- NA
             }
 
             for (iregion in names(regions$spectraIndices)) {
@@ -62,15 +66,36 @@ labelSpectra <- function(dataList, regions = NULL, labelName = NULL, spectraLabe
                   stop("'labelName' must have a length of 1.\n")
             }
 
-            if(length(spectraLabels) != length(dataList)){
-                  stop("'spectraLabels' is not the same length as the number of ",
-                       "spectra in 'dataList'.\n")
+            if(is.null(idx)){
+                  if(length(spectraLabels) != length(dataList)){
+                        stop("'spectraLabels' is not the same length as the number of ",
+                             "spectra in 'dataList'.\n")
+                  }
+                  idx <- seq_along(dataList)
             }
 
 
+
+            if(!is.null(idx)){
+                  if(any(!(idx %in% seq_along(dataList)))){
+                        stop("idx contains elements that are outside of dataList.\n")
+                  }
+
+                  if(length(idx) != length(spectraLabels)){
+                        stop("length of idx is not equal to length of spectraLabels.\n")
+                  }
+            }
+
+            # initialize spectraLabels
             for (ii in 1:length(dataList)){
 
-                  dataList[[ii]]@metaData[[labelName]] <- spectraLabels[ii]
+                  if(is.null(dataList[[ii]]@metaData[[labelName]]))
+                        dataList[[ii]]@metaData[[labelName]] <- NA
+            }
+
+            for (ii in seq_along(idx)){
+
+                  dataList[[idx[ii]]]@metaData[[labelName]] <- spectraLabels[ii]
 
             }
 

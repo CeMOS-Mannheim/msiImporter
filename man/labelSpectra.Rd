@@ -4,7 +4,13 @@
 \alias{labelSpectra}
 \title{Label spectra based on their regions}
 \usage{
-labelSpectra(dataList, regions = NULL, labelName = NULL, spectraLabels = NULL)
+labelSpectra(
+  dataList,
+  regions = NULL,
+  labelName = NULL,
+  spectraLabels = NULL,
+  idx = NULL
+)
 }
 \arguments{
 \item{dataList}{a list of `MassPeaks` (could be also `MassSpectrum`) objects to be labelled.}
@@ -16,6 +22,9 @@ Ignored if `regions` is given.}
 
 \item{spectraLabels}{a character vector of length equal to the length of `dataList` specifying
 pixel (spectra) individual labels. Ignored if `regions` is given.}
+
+\item{idx}{an integer vector, the individual indices of the spectra (pixels) to be labelled with
+`labelName`. Must have equal length as `spectraLabels`.}
 }
 \value{
 returns a list of `MassPeaks` objects (see `MALDIquant` documentation) labelled with the
