@@ -4,18 +4,25 @@
 \alias{binPeaksEqually}
 \title{Bin peaks with equal bin sizes}
 \usage{
-binPeaksEqually(l, breakpoints)
+binPeaksEqually(l, breakpoints, drop = TRUE)
 }
 \arguments{
 \item{l}{a list of `MassPeaks` objects to be binned.}
 
-\item{breakpoints}{a vector, identical to `vec` argument of `?findInterval` function.}
+\item{breakpoints}{a vector, identical to `vec` argument of `?findInterval` function.
+This will be the new mass axis in Dalton.}
+
+\item{drop}{a logical, whether to drop empty bins. If FALSE, empty bins are populated
+with a noise value which equals the median of all calculated noise values of all
+measured peaks in a given spectrum i.e. `noise <- median(l@intensity/l@snr)`.
+Use this with care!}
 }
 \value{
 returns a list of `MassPeaks` objects (see `MALDIquant` documentation) with equally
-sized bins as provided by the argument `vec`. For every bin, the mean of all masses
-that fall within the same bin is computed which is then taken as the center of
-the bin. The same is applied to the corresponding intensities, SNRs and fwhm values.
+sized bins as provided by the argument `vec`. For every bin, the respective mass is calculated
+as the center between the respective breakpoints, the intensity is taken as the sum of all
+peaks' intensities that fall within the same bin, SNR and fwhm values are taken as the mean
+of all snr and fwhm values that fall within a bin.
 }
 \description{
 This functions bins lists of `MassPeaks` objects into equally sized bins for subsequent
