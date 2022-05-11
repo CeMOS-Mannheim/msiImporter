@@ -257,4 +257,96 @@ binPeaksEqually <- function(l, breakpoints, drop = TRUE){
 
 }
 
-
+# ## ------------------ For later
+#  # Now construc a fuzzy histogram; the bins will be computed based on contributions rather than crisp belonging:
+#
+#   r              = range(mass(data_norm[[1]]))     # The range of the mz values (dalton)
+#   len            = r[2] - r[1]                # the length of the mz interval (dalton)
+#   numBins        = 1000
+#   binSize        = len / numBins                 # let wid be the bin width so in this case wid = 1.7 dalton
+#   binCenters     = seq((r[1] + (binSize / 2)), r[2], binSize) # h will denote the bin centers in dalton.
+#   H              = vector(mode = "numeric", length = numBins) # This will hold the histogram results.
+#   H_list         = setNames(object = vector(mode = "list", length = nrow(ROIs_dims)), nm = ROIs_dims$ROI_name)
+#   names(H)       = binCenters
+#
+#   rm(binCenters); gc() # remove unnecessary variables.
+#
+#   #% So now we have 1000 bins, then we devide the mz over 1000 bins i.e. (2000 - 300) / 9 = 1.7 daltons per bin.
+#   #% Therfore, each bin is centered at (300 + (1.7 / 2)) + (1.7 * i) where i = 0 : 999.
+#   #% Whenever we get a mz values and intensity value , we need 1st to decide to which bin it belongs and
+#   #% how far it is from the upper and lower bounds of the bin (to calculate the contribution) and then scale it by the
+#   #% intensity value.
+#
+#   tic = proc.time()
+#   cat("\nFuzzy binning is in progress ... \n")
+#   for(iROI in 1 : length(coords_list))
+#   {
+#     #// re-initialize H with 0 at each ROI
+#     H[] = 0
+#
+#
+#     #// Extract the pixels of each ROI
+#     plistStrings = apply(MALDIquant::coordinates(p_list), 1, paste, collapse = ",")           #holds the rows as strings
+#     roiStrings   = apply(coords_list[[iROI]], 1, paste, collapse = ",") # holds the rows as strings (for camparison)
+#
+#     idx          = which(plistStrings %in% roiStrings)  # which indices of p_list are in ROI[[n]]
+#
+#     #//subset p_list for the current ROI:
+#     p_ROI        = p_list[idx]
+#
+#
+#     cat("\n")
+#
+#     for (ipix in 1 : length(p_ROI))
+#     {
+#       cat("\rFuzzy binning  -> pixel = ", ipix, "of", length(p_ROI), "pixels in ROI ", iROI)
+#
+#       leftBinIndex  = round((mass(p_ROI[[ipix]]) - r[1]) / binSize)
+#       rightBinIndex = leftBinIndex + 1
+#
+#       # Now find the bin center to the left:
+#       leftBinCenter = ((leftBinIndex - 0.5) * binSize) + r[1]
+#
+#       # Compute the contribution via distance to the center weighted by the intensity:
+#       rightPortions = mass(p_ROI[[ipix]]) - leftBinCenter
+#       leftPortions  = binSize - rightPortions
+#       rightPortions = rightPortions / binSize
+#       leftPortions  = leftPortions  / binSize
+#
+#       # Fixing the issue when the mz values are close to the min value (here 300 dalton), in other words,
+#       # mz values that are on the left side of the smalles lowerst leftBinCenter. These will have both
+#       # leftBinIndex and rightBinIndex as 1. The same goes for the values that are higher than the highest
+#       # rightBinIndex.
+#       leftBinIndex[leftBinIndex == 0] = 1
+#       rightBinIndex[rightBinIndex == (numBins + 1)] = numBins
+#
+#       # For each leftBinIndex take the intensity multipy by the leftPortions and put them into the histogram:
+#       H[leftBinIndex]  = H[leftBinIndex] + (intensity(p_ROI[[ipix]]) * leftPortions)
+#
+#       # For each rightBinIndex take the intensity multipy by the rightPortions and out them into the histogram:
+#       H[rightBinIndex] = H[rightBinIndex] + (intensity(p_ROI[[ipix]]) * rightPortions)
+#
+#     } # end of ipix loop
+#
+#     # Scale H by the number of pixels that generated this histogram:
+#     H_list[[iROI]]                = H / length(p_ROI)
+#
+#     gc()
+#
+#
+#     #// So up to now we have data_norm and H for each ROI (passed to each core) therefore we need to wrap them inside
+#     #   a list to return the list as a result of the parLapply function:
+#     #cat("\nFinished processing of ROI ", iROI)
+#
+#     #list(histogram = H, normalizedData = data_norm)
+#     cat("\n")
+#
+#
+#
+#   }
+#
+#
+#   cat("\nFuzzy binning finished with duration of",  (proc.time() - tic)[3] / 60, "min")
+#   cat("\nTotal memory usage = ", mem_used() / (10**9), "GB")
+#
+#   #-------------------------------

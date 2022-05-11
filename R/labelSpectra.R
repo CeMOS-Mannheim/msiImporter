@@ -41,7 +41,7 @@ labelSpectra <- function(dataList, regions = NULL, labelName = NULL, spectraLabe
             for (ii in 1:length(dataList)){
 
                   if(is.null(dataList[[ii]]@metaData$regionLabel))
-                        MALDIquant::metaData(dataList[[ii]])$regionLabel <- NA
+                        MALDIquant::metaData(dataList[[ii]])$regionLabel <- "unlabelled"
             }
 
             for (iregion in names(regions$spectraIndices)) {
@@ -90,7 +90,7 @@ labelSpectra <- function(dataList, regions = NULL, labelName = NULL, spectraLabe
             for (ii in 1:length(dataList)){
 
                   if(is.null(dataList[[ii]]@metaData[[labelName]]))
-                        dataList[[ii]]@metaData[[labelName]] <- NA
+                        dataList[[ii]]@metaData[[labelName]] <- "unlabelled"
             }
 
             for (ii in seq_along(idx)){
