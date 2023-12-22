@@ -21,7 +21,7 @@
 #'
 #' @return writes back a new mis file with the transformed annotations added.
 #'
-#' @export
+#'
 #'
 #'
 #'
