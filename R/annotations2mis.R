@@ -98,6 +98,8 @@ annotations2mis <- function(misPath, annotationPath, tm, invert = FALSE,
                   # Get Id for each region
                   regAttrib <- xml2::xml_attrs(regionNodes[[iregion]])
 
+                  #cat("Region-", iregion, " - ", regAttrib["Id"] , "\n")
+
                   if(annotationAttrib["Name"] == ""){
                         annotationAttrib["Name"] <- "NoName"
                   }
@@ -108,6 +110,10 @@ annotations2mis <- function(misPath, annotationPath, tm, invert = FALSE,
 
                   # Extract 'Vertex' nodes within 'Vertices'
                   vertexNodes <- xml2::xml_find_all(verticesNode, ".//Vertex")
+
+                  if(length(vertexNodes) == 0){
+                        next
+                  }
 
                   # Extract 'X' and 'Y' coordinates from each 'Vertex'
                   vertexData <- lapply(vertexNodes, function(ivertex) {
@@ -123,6 +129,9 @@ annotations2mis <- function(misPath, annotationPath, tm, invert = FALSE,
 
             }
 
+            # remove empty annotations
+            isNotEmpty <- !(sapply(regionPolygons, is.null))
+            regionPolygons <- regionPolygons[isNotEmpty]
 
             # apply the transformation marix
             for (iregion in 1:length(regionPolygons)){
