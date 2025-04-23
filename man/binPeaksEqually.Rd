@@ -28,6 +28,38 @@ of all snr and fwhm values that fall within a bin.
 This functions bins lists of `MassPeaks` objects into equally sized bins for subsequent
 batch/multivariate analysis. This is experimental.
 }
+\examples{
+# preprocess as usual
+
+# do usual peak binning
+peaksList <- MALDIquant::binPeaks(peaksList,
+    tolerance = moleculaR::getFwhm(fwhmObj, 400)/400,
+    method = "relaxed")
+
+# do peak filtering in moleculaR
+testData <- moleculaR::filterPeaks(peaksList, minFreq = 0.1)
+
+# merge peaks
+ref <- MALDIquant::mergeMassPeaks(testData)
+
+# mass axis
+refMassAxis <- ref@mass
+d <- diff(refMassAxis)
+
+# create break points such that they fall in-between the ref masses
+bp <- c(
+    min(refMassAxis) - d[1],
+    (diff(refMassAxis)/2) + refMassAxis[-length(refMassAxis)],
+    max(refMassAxis) + d[length(d)]
+)
+
+# save bp and use it for all subsequent datasets
+saveRDS(bp, file = "unifiedMassAxis.rds")
+
+# now use binPeaksEqually with drop=FALSE and custom break points
+binnedData <- msiImporter::binPeaksEqually(
+    l = testData, breakpoints = bp, drop = FALSE)
+}
 \author{
 Denis Abu Sammour, \email{d.abu-sammour@hs-mannheim.de}
 }

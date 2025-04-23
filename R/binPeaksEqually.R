@@ -21,7 +21,44 @@
 #'
 #' @author Denis Abu Sammour, \email{d.abu-sammour@hs-mannheim.de}
 #'
-
+#' @examples
+#' # preprocess as usual
+#'
+#' # do usual peak binning
+#' peaksList <- MALDIquant::binPeaks(peaksList,
+#'     tolerance = moleculaR::getFwhm(fwhmObj, 400)/400,
+#'     method = "relaxed")
+#'
+#' # do peak filtering in moleculaR
+#' testData <- moleculaR::filterPeaks(peaksList, minFreq = 0.1)
+#'
+#' # merge peaks
+#' ref <- MALDIquant::mergeMassPeaks(testData)
+#'
+#' # create a reference mass axis: create break points such that they
+#' # fall in-between the ref masses
+#' refMassAxis <- ref@mass
+#'
+#' # make sure it's sorted
+#' refMassAxis <- sort(refMassAxis)
+#'
+#' # differences between adjacent mass points
+#' d <- diff(refMassAxis)
+#'
+#' # calculate midpoints between masses
+#' midpoints <- refMassAxis[-length(refMassAxis)] + d / 2
+#'
+#' # add first and last breakpoint
+#' bp <- c(refMassAxis[1] - d[1],
+#'       midpoints,
+#'       refMassAxis[length(refMassAxis)] + d[length(d)])
+#'
+#' # save bp and use it for all subsequent datasets
+#' saveRDS(bp, file = "unifiedMassAxis.rds")
+#'
+#' # now use binPeaksEqually with drop=FALSE and custom break points
+#' binnedData <- msiImporter::binPeaksEqually(
+#'     l = testData, breakpoints = bp, drop = FALSE)
 
 binPeaksEqually <- function(l, breakpoints, drop = TRUE){
 

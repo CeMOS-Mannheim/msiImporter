@@ -7,10 +7,12 @@
 plotOptical(
   imagePath,
   regions,
-  raster = TRUE,
+  coords = NULL,
+  raster = FALSE,
   regionNames = TRUE,
   regionBorders = TRUE,
-  col = "black",
+  border.col = "black",
+  point.col = "red",
   lwd = 2,
   point.cex = 0.1,
   alpha = 0.1,
@@ -26,13 +28,14 @@ consider resizing to jpeg for effeciency.}
 
 \item{regions}{a `regions` object, see `?getRegions`.}
 
+\item{coords}{an optional data frame of spatial coordinates to be plotted on the optical image. 
+Can also be a list of coordinates.}
+
 \item{raster}{logical, whether to plot the laser point raster.}
 
 \item{regionNames}{logical, whether to include regions names.}
 
 \item{regionBorders}{logical, whether to plot regions outer borders.}
-
-\item{col}{character, the color to be used for borders.}
 
 \item{lwd}{a numeric, line width of borders.}
 
@@ -47,6 +50,8 @@ consider resizing to jpeg for effeciency.}
 \item{ylim}{a numeric vector specifying `ylim` in msi coordinates.}
 
 \item{...}{ignored.}
+
+\item{col}{character, the color to be used for borders.}
 }
 \value{
 plots a `raster` image.
