@@ -26,6 +26,11 @@
 #' @param msiToMsiMirrorMat  the mirroring transformation matrix.
 #' @param msiToOpticalTransFun   the respective msi to optical transformation function.
 #' @param msiToMotorTransFun   the respective msi to motor positions transformation function.
+#' @param msiToOpticalTransMat A 3 by 3 matrix mapping homogeneous MSI pixel
+#' coordinates \code{c(x, y, 1)} to optical pixel coordinates without rounding.
+#' Defaults to the composition of the inverse component transformations.
+#' @param opticalToMsiTransMat The inverse of \code{msiToOpticalTransMat}, mapping
+#' homogeneous optical pixel coordinates to MSI pixel coordinates without rounding.
 #'
 #' @return
 #' An S3 object 'regions' with slots identical to the input parameters.
@@ -42,7 +47,10 @@ regions <- function(coordsSummary,
                     motorToMsiTransMat,
                     msiToMsiMirrorMat,
                     msiToOpticalTransFun,
-                    msiToMotorTransFun) {
+                    msiToMotorTransFun,
+                    msiToOpticalTransMat = solve(opticalToMotorTransMat) %*%
+                          (solve(motorToMsiTransMat) %*% solve(msiToMsiMirrorMat)),
+                    opticalToMsiTransMat = solve(msiToOpticalTransMat)) {
 
       # definition
       obj <- list(coordsSummary = coordsSummary,
@@ -54,7 +62,9 @@ regions <- function(coordsSummary,
                   motorToMsiTransMat = motorToMsiTransMat,
                   msiToMsiMirrorMat = msiToMsiMirrorMat,
                   msiToOpticalTransFun = msiToOpticalTransFun,
-                  msiToMotorTransFun = msiToMotorTransFun)
+                  msiToMotorTransFun = msiToMotorTransFun,
+                  msiToOpticalTransMat = msiToOpticalTransMat,
+                  opticalToMsiTransMat = opticalToMsiTransMat)
 
       # integrity checks
 

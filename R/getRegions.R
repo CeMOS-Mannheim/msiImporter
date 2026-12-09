@@ -23,6 +23,10 @@
 #' within each region, a matrix of polygon points defining the borders of each region, a list of spectra indices per region and
 #' a list of additional meta data such as the optical-image pixel coordinates to motor-positions transformation matrix and
 #' the mis file creation date.
+#' The returned object also includes \code{msiToOpticalTransMat} and its inverse,
+#' \code{opticalToMsiTransMat}, as 3 by 3 matrices acting on homogeneous column
+#' coordinates \code{c(x, y, 1)}. These matrices do not round coordinates;
+#' \code{msiToOpticalTransFun} continues to round up using \code{ceiling()}.
 #'
 #' @export
 #'
@@ -396,6 +400,11 @@ getRegions     = function(misPath, imzmlPath = NA, plotRegions = FALSE, plotWhic
                                                        c(0, -1, 0), # there is a mirroring in the y-axis
                                                        (c(0, 0, 1)))
 
+                  # Compose the inverse transforms from MSI pixels to optical pixels.
+                  msiToOpticalTransMat        = solve(opticalToMotorTransMat) %*%
+                                                     (solve(motorToMsiTransMat) %*% solve(msiToMsiMirrorMat))
+                  opticalToMsiTransMat        = solve(msiToOpticalTransMat)
+
 
                   #// to get back to optical image coordinates from msi coordinates
                   # opticalCoords = solve(opticalToMotorTransMat) %*% (solve(motorToMsiTransMat) %*% (solve(msiToMsiMirrorMat) %*% msiCoords))
@@ -612,6 +621,8 @@ getRegions     = function(misPath, imzmlPath = NA, plotRegions = FALSE, plotWhic
                      motorToMsiTransMat = motorToMsiTransMat,
                      msiToMsiMirrorMat = msiToMsiMirrorMat,
                      msiToOpticalTransFun = msiToOpticalTransFun,
-                     msiToMotorTransFun = msiToMotorTransFun))
+                     msiToMotorTransFun = msiToMotorTransFun,
+                     msiToOpticalTransMat = msiToOpticalTransMat,
+                     opticalToMsiTransMat = opticalToMsiTransMat))
 
 }

@@ -14,7 +14,10 @@ regions(
   motorToMsiTransMat,
   msiToMsiMirrorMat,
   msiToOpticalTransFun,
-  msiToMotorTransFun
+  msiToMotorTransFun,
+  msiToOpticalTransMat = solve(opticalToMotorTransMat) \%*\% (solve(motorToMsiTransMat) \%*\%
+    solve(msiToMsiMirrorMat)),
+  opticalToMsiTransMat = solve(msiToOpticalTransMat)
 )
 }
 \arguments{
@@ -38,6 +41,13 @@ specifying the bounderies of each region.}
 \item{msiToOpticalTransFun}{the respective msi to optical transformation function.}
 
 \item{msiToMotorTransFun}{the respective msi to motor positions transformation function.}
+
+\item{msiToOpticalTransMat}{A 3 by 3 matrix mapping homogeneous MSI pixel
+coordinates \code{c(x, y, 1)} to optical pixel coordinates without rounding.
+Defaults to the composition of the inverse component transformations.}
+
+\item{opticalToMsiTransMat}{The inverse of \code{msiToOpticalTransMat}, mapping
+homogeneous optical pixel coordinates to MSI pixel coordinates without rounding.}
 }
 \value{
 An S3 object 'regions' with slots identical to the input parameters.

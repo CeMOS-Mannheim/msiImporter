@@ -34,6 +34,10 @@ returns a list of four objects; a dataframe summarizing the min/max coordinates 
 within each region, a matrix of polygon points defining the borders of each region, a list of spectra indices per region and
 a list of additional meta data such as the optical-image pixel coordinates to motor-positions transformation matrix and
 the mis file creation date.
+The returned object also includes \code{msiToOpticalTransMat} and its inverse,
+\code{opticalToMsiTransMat}, as 3 by 3 matrices acting on homogeneous column
+coordinates \code{c(x, y, 1)}. These matrices do not round coordinates;
+\code{msiToOpticalTransFun} continues to round up using \code{ceiling()}.
 }
 \description{
 This function extract the regions from the .mis file and return a matrix holding xmax, xmin, ymax and ymin for each region.
